@@ -1,0 +1,7 @@
+{
+  "name":"mr-clown-top-up-site",
+  "version":"5.0.0",
+  "private":true,
+  "scripts":{"start":"node server/index.js"},
+  "dependencies":{"express":"^5.1.0","pg":"^8.16.3"}
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Clown Top Up</title>
+<style>
+:root{--bg:#07070a;--panel:#111117;--line:#282830;--red:#ff3151;--muted:#a7a7b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0d0d11;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-weight:1000;letter-spacing:1px}.logo span{color:var(--red)}nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{min-height:560px;padding:80px 7%;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;background:radial-gradient(circle at 78% 28%,#641326 0,#1c0c13 24%,var(--bg) 58%)}
+.kicker{color:var(--red);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.88;margin:18px 0}.hero h1 span{color:var(--red)}.hero p{max-width:590px;color:var(--muted);font-size:18px;line-height:1.6}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 20px;background:var(--red);color:#fff;font-weight:900;text-decoration:none;cursor:pointer}
+.hero-card{height:320px;border:1px solid #4b1b27;border-radius:28px;background:linear-gradient(145deg,#241016,#0e0e13);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 25px 90px #000}.clown{font-size:105px;filter:drop-shadow(0 0 22px #ff3151)}
+.section{padding:70px 6%;max-width:1250px;margin:auto}.section h2{font-size:38px;margin:7px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;transition:.18s}.card:hover{transform:translateY(-4px);border-color:#58303a}.diamond{font-size:30px}.card h3{margin:12px 0 4px}.price{font-size:24px;font-weight:1000;margin:12px 0}.buy{width:100%;padding:12px;border:0;border-radius:10px;background:#24242d;color:#fff;font-weight:900;cursor:pointer}.buy:hover{background:var(--red)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info .card{min-height:100px}.muted{color:var(--muted);line-height:1.5}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:30}.modal.hidden{display:none}.modal-box{width:min(480px,100%);background:#121217;border:1px solid #393941;border-radius:20px;padding:25px;position:relative}.close{position:absolute;right:15px;top:10px;background:none;color:#fff;border:0;font-size:28px;cursor:pointer}
+label{display:block;margin:12px 0;color:#cfcfd7;font-size:14px}input,select{width:100%;margin-top:7px;padding:13px;border-radius:10px;border:1px solid #36363e;background:#08080b;color:#fff}form .btn{width:100%;margin-top:8px}
+.success{padding:16px;border-radius:12px;background:#122719;border:1px solid #244c2c;color:#b9f3c2;line-height:1.6}
+footer{padding:35px 6%;border-top:1px solid var(--line);color:#777;text-align:center}
+.admin{background:#0b0b0f;border-top:1px solid var(--line)}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat b{display:block;font-size:28px;margin-top:6px}.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.admin-tools input{max-width:330px}.orders{overflow:auto}.order{min-width:900px;display:grid;grid-template-columns:120px 1.4fr 110px 130px 240px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.smallbtn{background:#292932;color:#fff;border:0;border-radius:7px;padding:7px;cursor:pointer;margin:2px}.loginbox{max-width:390px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:60px 6%}.hero-card{height:230px}.clown{font-size:75px}.info,.admin-grid{grid-template-columns:1fr}.section{padding:55px 5%}.hero h1{font-size:58px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🤡 MR CLOWN <span>TOP UP</span></div><nav><a href="#packs">Packs</a><a href="#how">Comment ça marche</a><a href="#admin">Admin</a></nav></header>
+
+<section class="hero">
+<div><div class="kicker">⚡ RECHARGE RAPIDE • 24/7</div><h1>TES DIAMANTS.<br><span>TON STYLE.</span></h1><p>Achète tes diamants Free Fire avec une commande simple et un suivi clair.</p><a class="btn" href="#packs">Voir les packs 💎</a></div>
+<div class="hero-card"><div class="clown">🤡</div><strong style="font-size:26px">MR CLOWN</strong><span style="color:var(--red);letter-spacing:4px">TOP UP</span></div>
+</section>
+
+<section class="section" id="packs"><div class="kicker">CATALOGUE</div><h2>Choisis ton pack 💎</h2><div class="grid" id="products"></div></section>
+
+<section class="section" id="how"><div class="kicker">SIMPLE</div><h2>Comment ça marche ?</h2><div class="info">
+<div class="card"><b>1️⃣ Choisis</b><p class="muted">Sélectionne ton pack de diamants.</p></div>
+<div class="card"><b>2️⃣ Commande</b><p class="muted">Entre ton ID Free Fire et ton WhatsApp.</p></div>
+<div class="card"><b>3️⃣ Paie</b><p class="muted">Choisis MonCash ou NatCash et suis ta commande.</p></div>
+</div></section>
+
+<section class="section admin" id="admin"><div class="kicker">ADMINISTRATION</div><h2>Tableau de bord</h2>
+<div class="card" id="loginPanel"><p class="muted">Accès réservé à l'administrateur.</p><input id="adminToken" type="password" placeholder="ADMIN_TOKEN"><button class="btn" onclick="loginAdmin()">Connexion</button><span id="loginMsg"></span></div>
+<div id="adminPanel" class="hidden">
+<div class="admin-grid"><div class="stat">📦 Commandes<b id="sCount">0</b></div><div class="stat">🟡 En attente<b id="sPending">0</b></div><div class="stat">✅ Terminées<b id="sDone">0</b></div><div class="stat">💰 Ventes<b id="sSales">0 G</b></div></div>
+<div class="admin-tools"><input id="search" placeholder="Rechercher une commande / ID"><button class="btn" onclick="loadAdmin()">🔄 Actualiser</button></div>
+<div class="orders" id="adminOrders"></div></div></section>
+
+<footer>© 2026 Mr Clown Top Up — Boutique Free Fire</footer>
+
+<div class="modal hidden" id="orderModal"><div class="modal-box"><button class="close" onclick="closeOrder()">×</button><div id="orderFormArea"><div class="kicker">NOUVELLE COMMANDE</div><h2 id="orderTitle"></h2><form id="orderForm">
+<label>ID Free Fire<input name="freeFireId" required inputmode="numeric" placeholder="Ex. 123456789"></label>
+<label>Nom / pseudo<input name="playerName" placeholder="Facultatif"></label>
+<label>WhatsApp<input name="phone" required placeholder="+509 ..."></label>
+<label>Paiement<select name="payment" required><option value="">Choisir</option><option>MonCash</option><option>NatCash</option></select></label>
+<button class="btn" type="submit">Créer ma commande ⚡</button></form></div><div id="orderSuccess"></div></div></div>
+
+<script>
+const state={products:[],chosen:null,adminToken:"",orders:[]};
+const $=id=>document.getElementById(id);
+async function loadProducts(){
+ const r=await fetch("/api/products"); state.products=await r.json();
+ $("products").innerHTML=state.products.map(p=>`<article class="card"><div class="diamond">💎</div><h3>${p.name} 💎</h3><div class="price">${Number(p.price).toLocaleString("fr-FR")} G</div><button class="buy" onclick="openOrder(${p.id})">Acheter maintenant</button></article>`).join("");
+}
+function openOrder(id){state.chosen=state.products.find(p=>p.id===id);$("orderTitle").textContent=`${state.chosen.name} 💎 — ${Number(state.chosen.price).toLocaleString("fr-FR")} G`;$("orderFormArea").classList.remove("hidden");$("orderSuccess").innerHTML="";$("orderModal").classList.remove("hidden")}
+function closeOrder(){$("orderModal").classList.add("hidden")}
+$("orderForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.productId=state.chosen.id;const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const o=await r.json();if(!r.ok)return alert(o.error);e.target.reset();$("orderFormArea").classList.add("hidden");$("orderSuccess").innerHTML=`<div class="success"><b>✅ Commande créée !</b><br><br>Numéro : <b>#${o.orderNumber}</b><br>Pack : ${o.product}<br>Montant : ${Number(o.amount).toLocaleString("fr-FR")} G<br>Statut : 🟡 Paiement en attente<br><br>Garde ton numéro de commande.</div>`};
+async function loginAdmin(){const token=$("adminToken").value;const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});if(!r.ok){$("loginMsg").textContent=" ❌ Token incorrect";return}state.adminToken=token;$("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");loadAdmin()}
+async function loadAdmin(){const r=await fetch("/api/admin/orders",{headers:{Authorization:"Bearer "+state.adminToken}});if(!r.ok)return;state.orders=await r.json();renderAdmin()}
+function renderAdmin(){const q=$("search").value.toLowerCase();const a=state.orders.filter(o=>!q||String(o.order_number||"").toLowerCase().includes(q)||String(o.free_fire_id||"").toLowerCase().includes(q));$("sCount").textContent=state.orders.length;$("sPending").textContent=state.orders.filter(o=>["payment_pending","payment_review"].includes(o.status)).length;$("sDone").textContent=state.orders.filter(o=>o.status==="completed").length;$("sSales").textContent=state.orders.filter(o=>o.status==="completed").reduce((n,o)=>n+Number(o.amount_g||o.amount||0),0).toLocaleString("fr-FR")+" G";$("adminOrders").innerHTML=a.map(o=>`<div class="order"><b>#${o.order_number}</b><div><b>${o.product_name||o.product}</b><br><span class="muted">ID ${o.free_fire_id} • ${o.phone||""}</span></div><div>${Number(o.amount_g||o.amount).toLocaleString("fr-FR")} G</div><div>${o.payment||o.method||"-"}<br>${o.status}</div><div>${["payment_review","paid","processing","completed","cancelled"].map(s=>`<button class="smallbtn" onclick="setStatus('${o.order_number}','${s}')">${s}</button>`).join("")}</div></div>`).join("")||"<p class='muted'>Aucune commande.</p>"}
+async function setStatus(n,status){await fetch("/api/admin/orders/"+n,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+state.adminToken},body:JSON.stringify({status})});loadAdmin()}
+$("search").oninput=renderAdmin;loadProducts();
+</script>
+</body></html>
